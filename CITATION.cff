@@ -1,7 +1,7 @@
-# --------------------------------------------
-# CITATION file created with {cffr} R package
+# ------------------------------------------------
+# CITATION.cff file created with {cffr} R package
 # See also: https://docs.ropensci.org/cffr/
-# --------------------------------------------
+# ------------------------------------------------
  
 cff-version: 1.2.0
 message: 'To cite package "spatsoc" in publications use:'
@@ -9,7 +9,8 @@ type: software
 license: GPL-3.0-only
 title: 'spatsoc: Group Animal Relocation Data by Spatial and Temporal Relationship
   and Measure Intragroup Social Dynamics'
-version: 0.2.13
+version: 0.2.14
+doi: 10.1111/2041-210X.13215
 identifiers:
 - type: doi
   value: 10.32614/CRAN.package.spatsoc
@@ -44,6 +45,7 @@ preferred-citation:
   journal: Methods in Ecology and Evolution
   year: '2019'
   url: https://doi.org/10.1111/2041-210X.13215
+  doi: 10.1111/2041-210X.13215
 repository: https://CRAN.R-project.org/package=spatsoc
 repository-code: https://github.com/ropensci/spatsoc
 url: https://docs.ropensci.org/spatsoc/
@@ -54,7 +56,11 @@ contact:
   orcid: https://orcid.org/0000-0002-4706-1762
 keywords:
 - animal
+- centroid
+- direction
+- distance
 - gps
+- leader-follower
 - network
 - r
 - r-package
@@ -68,26 +74,27 @@ references:
   url: https://www.R-project.org/
   authors:
   - name: R Core Team
+    website: https://ror.org/02zz1nj61
   institution:
     name: R Foundation for Statistical Computing
+    website: https://ror.org/05qewa988
     address: Vienna, Austria
   year: '2026'
+  doi: 10.32614/R.manuals
   version: '>= 3.4'
 - type: software
-  title: adehabitatHR
-  abstract: 'adehabitatHR: Home Range Estimation'
+  title: 'adehabitatHR: Home Range Estimation'
   notes: Imports
   repository: https://CRAN.R-project.org/package=adehabitatHR
   authors:
   - family-names: Calenge
     given-names: Clement
     email: clement.calenge@ofb.gouv.fr
-  year: '2026'
+  year: '2024'
   doi: 10.32614/CRAN.package.adehabitatHR
   version: '>= 0.4.21'
 - type: software
-  title: data.table
-  abstract: 'data.table: Extension of `data.frame`'
+  title: 'data.table: Extension of `data.frame`'
   notes: Imports
   url: https://r-datatable.com
   repository: https://CRAN.R-project.org/package=data.table
@@ -124,8 +131,7 @@ references:
   doi: 10.32614/CRAN.package.data.table
   version: '>= 1.15.0'
 - type: software
-  title: igraph
-  abstract: 'igraph: Network Analysis and Visualization'
+  title: 'igraph: Network Analysis and Visualization'
   notes: Imports
   url: https://r.igraph.org/
   repository: https://CRAN.R-project.org/package=igraph
@@ -166,8 +172,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.igraph
 - type: software
-  title: sf
-  abstract: 'sf: Simple Features for R'
+  title: 'sf: Simple Features for R'
   notes: Imports
   url: https://r-spatial.github.io/sf/
   repository: https://CRAN.R-project.org/package=sf
@@ -179,8 +184,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.sf
 - type: software
-  title: lwgeom
-  abstract: 'lwgeom: Bindings to Selected ''liblwgeom'' Functions for Simple Features'
+  title: 'lwgeom: Bindings to Selected ''liblwgeom'' Functions for Simple Features'
   notes: Imports
   url: https://r-spatial.github.io/lwgeom/
   repository: https://CRAN.R-project.org/package=lwgeom
@@ -193,9 +197,7 @@ references:
   doi: 10.32614/CRAN.package.lwgeom
   version: '>= 0.2.15'
 - type: software
-  title: CircStats
-  abstract: 'CircStats: Circular Statistics, from "Topics in Circular Statistics"
-    (2001)'
+  title: 'CircStats: Circular Statistics, from "Topics in Circular Statistics" (2001)'
   notes: Imports
   repository: https://CRAN.R-project.org/package=CircStats
   authors:
@@ -205,21 +207,22 @@ references:
   - family-names: Agostinelli
     given-names: Claudio
     email: claudio.agostinelli@unitn.it
-  year: '2026'
+  year: '2025'
   doi: 10.32614/CRAN.package.CircStats
 - type: software
-  title: stats
-  abstract: 'R: A Language and Environment for Statistical Computing'
+  title: 'R: A Language and Environment for Statistical Computing'
   notes: Imports
   authors:
   - name: R Core Team
+    website: https://ror.org/02zz1nj61
   institution:
     name: R Foundation for Statistical Computing
+    website: https://ror.org/05qewa988
     address: Vienna, Austria
   year: '2026'
+  doi: 10.32614/R.manuals
 - type: software
-  title: units
-  abstract: 'units: Measurement Units for R Vectors'
+  title: 'units: Measurement Units for R Vectors'
   notes: Imports
   url: https://r-quantities.github.io/units/
   repository: https://CRAN.R-project.org/package=units
@@ -241,8 +244,7 @@ references:
   doi: 10.32614/CRAN.package.units
   version: '>= 0.8-6'
 - type: software
-  title: rlang
-  abstract: 'rlang: Functions for Base Types and Core R and ''Tidyverse'' Features'
+  title: 'rlang: Functions for Base Types and Core R and ''Tidyverse'' Features'
   notes: Imports
   url: https://rlang.r-lib.org
   repository: https://CRAN.R-project.org/package=rlang
@@ -256,19 +258,17 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.rlang
 - type: software
-  title: asnipe
-  abstract: 'asnipe: Animal Social Network Inference and Permutations for Ecologists'
+  title: 'asnipe: Animal Social Network Inference and Permutations for Ecologists'
   notes: Suggests
   repository: https://CRAN.R-project.org/package=asnipe
   authors:
   - family-names: Farine
     given-names: Damien R.
     email: dfarine@ab.mpg.de
-  year: '2026'
+  year: '2023'
   doi: 10.32614/CRAN.package.asnipe
 - type: software
-  title: knitr
-  abstract: 'knitr: A General-Purpose Package for Dynamic Report Generation in R'
+  title: 'knitr: A General-Purpose Package for Dynamic Report Generation in R'
   notes: Suggests
   url: https://yihui.org/knitr/
   repository: https://CRAN.R-project.org/package=knitr
@@ -280,8 +280,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.knitr
 - type: software
-  title: markdown
-  abstract: 'markdown: Render Markdown with ''commonmark'''
+  title: 'markdown: A Thin Wrapper of ''litedown'' to Render Markdown Documents'
   notes: Suggests
   url: https://github.com/rstudio/markdown
   repository: https://CRAN.R-project.org/package=markdown
@@ -297,8 +296,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.markdown
 - type: software
-  title: move2
-  abstract: 'move2: Processing and Analysing Animal Trajectories'
+  title: 'move2: Processing and Analysing Animal Trajectories'
   notes: Suggests
   url: https://bartk.gitlab.io/move2/
   repository: https://CRAN.R-project.org/package=move2
@@ -316,8 +314,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.move2
 - type: software
-  title: rmarkdown
-  abstract: 'rmarkdown: Dynamic Documents for R'
+  title: 'rmarkdown: Dynamic Documents for R'
   notes: Suggests
   url: https://pkgs.rstudio.com/rmarkdown/
   repository: https://CRAN.R-project.org/package=rmarkdown
@@ -360,8 +357,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.rmarkdown
 - type: software
-  title: s2
-  abstract: 's2: Spherical Geometry Operators Using the S2 Geometry Library'
+  title: 's2: Spherical Geometry Operators Using the S2 Geometry Library'
   notes: Suggests
   url: https://r-spatial.github.io/s2/
   repository: https://CRAN.R-project.org/package=s2
@@ -380,8 +376,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.s2
 - type: software
-  title: sftrack
-  abstract: 'sftrack: Modern Classes for Tracking and Movement Data'
+  title: 'sftrack: Modern Classes for Tracking and Movement Data'
   notes: Suggests
   url: https://mablab.org/sftrack/
   repository: https://CRAN.R-project.org/package=sftrack
@@ -401,8 +396,7 @@ references:
   year: '2026'
   doi: 10.32614/CRAN.package.sftrack
 - type: software
-  title: testthat
-  abstract: 'testthat: Unit Testing for R'
+  title: 'testthat: Unit Testing for R'
   notes: Suggests
   url: https://testthat.r-lib.org
   repository: https://CRAN.R-project.org/package=testthat

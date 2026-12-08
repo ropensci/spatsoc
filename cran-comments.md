@@ -1,12 +1,8 @@
-## v 0.2.13
+## v 0.2.14
 
 See NEWS.md for all updates. 
 
-Fixes links, title case in DESCRIPTION, reduced example runtimes.
-Note "intragroup" is not a typo. 
-
-Adds suite of functions for measuring intragroup social dynamics including 
-metrics for identifying leaders, measuring centroids, and directions and distances to centroids, leaders, neighbours. 
+Fixes implementation of directional correlation delay in `edge_delay` and `leader_direction_delay` following Nagy et al 2010 and Quera et al 2023. 
 
 ## Test environments
 * windows-latest (release) 
