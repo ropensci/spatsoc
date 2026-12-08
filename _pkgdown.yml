@@ -52,6 +52,7 @@ reference:
     contents:
     - '`leader_direction_group`'
     - '`leader_direction_delay`'
+    - '`leader_edge_delay`'
   - title: Geometry interface functions
     desc: ~
     contents:
