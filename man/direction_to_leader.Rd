@@ -2,7 +2,7 @@
 % Please edit documentation in R/direction_to_leader.R
 \name{direction_to_leader}
 \alias{direction_to_leader}
-\title{Direction to group leader}
+\title{Direction to leader in position along group direction}
 \usage{
 direction_to_leader(
   DT = NULL,
@@ -44,10 +44,11 @@ See details for appending outputs using modify-by-reference in the
 \href{https://docs.ropensci.org/spatsoc/articles/faq.html}{FAQ}.
 }
 \description{
-\code{direction_to_leader} calculates the direction to the leader of each
-spatiotemporal group. The function expects a \code{data.table} with relocation
-data appended with a \code{rank_position_group_direction} column indicating the
-ranked position along the group direction generated with
+\code{direction_to_leader} calculates the direction to the leader in position
+along the group direction of each spatiotemporal group. The function expects
+a \code{data.table} with relocation data appended with a
+\code{rank_position_group_direction} column indicating the ranked position along
+the group direction generated with
 \code{leader_direction_group(return_rank = TRUE)}. Relocation data should be in
 two columns representing the X and Y coordinates, or in a geometry column
 prepared by the helper function \code{\link[=get_geometry]{get_geometry()}}.

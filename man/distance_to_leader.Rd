@@ -2,7 +2,7 @@
 % Please edit documentation in R/distance_to_leader.R
 \name{distance_to_leader}
 \alias{distance_to_leader}
-\title{Distance to group leader}
+\title{Distance to leader in position along group direction}
 \usage{
 distance_to_leader(
   DT = NULL,
@@ -42,9 +42,10 @@ See details for appending outputs using modify-by-reference in the
 \href{https://docs.ropensci.org/spatsoc/articles/faq.html}{FAQ}.
 }
 \description{
-\code{distance_to_leader} calculates the distance to the leader of each
-spatiotemporal group. The function expects a \code{data.table} with relocation
-data appended with a \code{rank_position_group_direction} column indicating the
+\code{distance_to_leader} calculates the distance to the leader in position along
+group direction of each spatiotemporal group. The function expects a
+\code{data.table} with relocation data appended with a
+\code{rank_position_group_direction} column indicating the
 ranked position along the group direction generated with
 \code{leader_direction_group(return_rank = TRUE)}. Relocation data should be in
 two columns representing the X and Y coordinates, or in a geometry column

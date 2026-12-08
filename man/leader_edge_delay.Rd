@@ -18,7 +18,7 @@ momentary directional correlation delay method described in Quera et al. 2023
 and implemented in \code{edge_delay}.
 }
 \details{
-Previous versions of {spatsoc} included an incorrect translation of the
+Previous versions of spatsoc included an incorrect translation of the
 methods described in Nagy et al. 2010, specifically:
 \itemize{
 \item a misunderstanding regarding the \eqn{<...>} notation to represent

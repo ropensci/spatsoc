@@ -2,7 +2,7 @@
 % Please edit documentation in R/leader_direction_group.R
 \name{leader_direction_group}
 \alias{leader_direction_group}
-\title{Leadership along group direction}
+\title{Leadership in position along group direction}
 \usage{
 leader_direction_group(
   DT = NULL,
@@ -150,13 +150,19 @@ direction_group(DT)
 leader_direction_group(DT)
 }
 \references{
-See examples of measuring leadership along group direction (also called
+See examples of measuring leadership in position along group direction (also called
 forefront index):
 \itemize{
 \item \doi{doi:10.1371/journal.pone.0036567}
 \item \doi{doi:10.1111/jfb.15315}
 \item \doi{doi:10.1098/rspb.2021.0839}
 }
+
+Other methods for measuring leadership include \code{\link[=leader_edge_delay]{leader_edge_delay()}} with
+\code{\link[=edge_delay]{edge_delay()}}, movement initiations (e.g. Quera et al. J Fish Biol 2023,
+Bracken et al. Proceedings of the Royal Society B: Biological Sciences 2022,
+Strandburg-Peshkin et al. Philosophical Transactions of the Royal Society B:
+Biological Sciences 2018), and measures of dominance.
 }
 \seealso{
 \code{direction_group}, \code{centroid_group}
