@@ -298,3 +298,35 @@ test_that('equality Cij(t, tau) == Cji(t + tau, -tau) holds', {
 
   expect_all_true(check_equality$check_cor)
 })
+
+
+test_that('min_nobs column in edge, DT does not influence results', {
+  copyDT <- copy(clean_DT)
+  copyEdges <- copy(clean_edges)
+
+  delay_min_0 <- edge_delay(
+    copyEdges,
+    copyDT,
+    id = id,
+    window = window,
+    min_nobs = 0
+  )
+  delay_min_4 <- edge_delay(
+    copyEdges,
+    copyDT,
+    id = id,
+    window = window,
+    min_nobs = 4
+  )
+
+  expect_lt(
+    delay_min_0[
+      is.na(direction_cor),
+      .N
+    ],
+    delay_min_4[
+      is.na(direction_cor),
+      .N
+    ]
+  )
+})
