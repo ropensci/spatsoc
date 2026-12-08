@@ -568,3 +568,8 @@ test_that('tg_matching internal intermediate object matches seq tau', {
   expect_all_true(check_dif_tg$columns_match)
   expect_all_true(check_dif_tg$dif_within_seq_tau)
 })
+
+
+test_that('leader_edge_delay is deprecated', {
+  expect_error(leader_edge_delay())
+})
