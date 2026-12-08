@@ -350,9 +350,7 @@ leader_direction_delay <- function(
 #' @examples
 #' # leader_edge_delay is deprecated, see ?leader_edge_delay
 leader_edge_delay <- function() {
-  stop(
-    'leader_edge_delay has been renamed to leader_direction_delay and refactored to',
-    ' better follow methods described in Nagy et al. 2010.',
-    '\nPlease see NEWS and help page ?leader_edge_delay for more details.'
+  rlang::abort(
+    'leader_edge_delay has been renamed to leader_direction_delay and refactored to better follow methods described in Nagy et al. 2010. \nPlease see NEWS and help page ?leader_edge_delay for more details.'
   )
 }
