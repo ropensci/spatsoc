@@ -1,3 +1,24 @@
+# spatsoc v0.2.14
+
+Breaking changes:
+
+* directional correlation delay methods are improved to better match methods described in Nagy et al. 2010 (global directional correlation delay) and Quera et al. 2023 (momentary directional correlation delay) ([PR 154](https://github.com/ropensci/spatsoc/pull/154)). Previous versions included an incorrect translation of the methods described in Nagy et al. 2010, specifically:
+  - a misunderstanding regarding the "`<...>` notation to represent time-averaging" in the figure caption of Nagy et al. 2010
+  - the use of minimum differences in direction instead of the cosine of the differences in direction (equivalent to the dot product of directions)
+  - not returning the correlation in direction for thresholding or evaluation by the user
+  - the previous version (`leader_edge_delay`) of the global directional correlation delay (now provided by `leader_direction_delay`)  used the results of `edge_delay` as an aggregation step. The renaming here is intended to differentiate these functions as related, but not steps in a shared workflow: the user is not expected to use the output from `edge_delay` in `leader_direction_delay`. `edge_delay` is the momentary directional correlation delay calculated at each time step while `leader_direction_delay` is the global directional correlation delay calculated for each dyad, and optionally sampling period (using the 'splitBy' argument). `leader_edge_delay` is deprecated and will be removed in the future.
+
+Enhancements:
+
+* use Air for code formatting ([PR 152](https://github.com/ropensci/spatsoc/pull/152))
+* fix allow column names in get_geometry with dashes ([PR 155](https://github.com/ropensci/spatsoc/pull/155))
+
+Documentation:
+
+* clarify different definitions of leadership in documentation ([PR 153](https://github.com/ropensci/spatsoc/pull/153))
+
+
+
 # spatsoc v0.2.13
 
 Breaking changes:
