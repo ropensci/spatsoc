@@ -193,8 +193,8 @@ centroid_ <- function(
     xcol <- data.table::first(coords)
     ycol <- data.table::last(coords)
 
-    out_xcol <- paste0('centroid_', gsub(' ', '', xcol))
-    out_ycol <- paste0('centroid_', gsub(' ', '', ycol))
+    out_xcol <- paste0('centroid_', gsub(' ', '', xcol, fixed = TRUE))
+    out_ycol <- paste0('centroid_', gsub(' ', '', ycol, fixed = TRUE))
 
     m <- merge(
       edges,

@@ -164,8 +164,8 @@ centroid_group <- function(
     xcol <- data.table::first(coords)
     ycol <- data.table::last(coords)
 
-    out_xcol <- paste0('centroid_', gsub(' ', '', xcol))
-    out_ycol <- paste0('centroid_', gsub(' ', '', ycol))
+    out_xcol <- paste0('centroid_', gsub(' ', '', xcol, fixed = TRUE))
+    out_ycol <- paste0('centroid_', gsub(' ', '', ycol, fixed = TRUE))
 
     if (out_xcol %in% colnames(DT)) {
       message(paste(out_xcol, 'column will be overwritten by this function'))

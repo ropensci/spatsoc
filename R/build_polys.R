@@ -215,6 +215,6 @@ build_polys <- function(
   }
 
   out_sf <- sf::st_as_sf(out)
-  colnames(out_sf) <- gsub('id', id, colnames(out_sf))
+  colnames(out_sf) <- gsub('id', id, colnames(out_sf), fixed = TRUE)
   return(out_sf)
 }
