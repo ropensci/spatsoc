@@ -50,7 +50,7 @@
 #' @return `group_pts` returns the input `DT` appended with a
 #'   `group` column.
 #'
-#'   This column represents the spatialtemporal group. As with the other
+#'   This column represents the spatiotemporal group. As with the other
 #'   grouping functions,  the actual value of `group` is arbitrary and
 #'   represents the identity of a given group where 1 or more individuals are
 #'   assigned to a group. If the data was reordered, the `group` may
