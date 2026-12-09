@@ -593,7 +593,7 @@ mets <- lapply(seq_along(netLs), function(n) {
 out <- rbindlist(mets)
 
 ## Split observed and random
-out[, observed := ifelse(iteration == 0, TRUE, FALSE)]
+out[, observed := iteration == 0]
 
 ## Mean values for each individual and year, by observed/random
 meanMets <- out[, lapply(.SD, mean), by = .(ID, yr, observed),
