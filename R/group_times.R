@@ -278,7 +278,7 @@ group_times <- function(
         maxday <- dtm[, max(data.table::yday(idate))]
         rangeday <- dtm[, maxday - minday]
 
-        if (!(rangeday %% nDays == 0)) {
+        if (rangeday %% nDays != 0) {
           warning(
             strwrap(
               prefix = " ",
