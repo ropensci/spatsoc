@@ -170,7 +170,7 @@ randomizations <- function(
 
   if (
     length(datetime) == 1 &&
-      any(class(DT[[datetime]]) %in% c('POSIXct', 'POSIXt'))
+      inherits(DT[[datetime]], 'POSIXct')
   ) {
     dateFormatted <- TRUE
   } else {
