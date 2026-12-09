@@ -44,7 +44,7 @@ name(s) upon which the output will be calculated}
 \code{group_pts} returns the input \code{DT} appended with a
 \code{group} column.
 
-This column represents the spatialtemporal group. As with the other
+This column represents the spatiotemporal group. As with the other
 grouping functions,  the actual value of \code{group} is arbitrary and
 represents the identity of a given group where 1 or more individuals are
 assigned to a group. If the data was reordered, the \code{group} may

@@ -314,7 +314,7 @@ leader_direction_delay <- function(
 #'
 #' The function `leader_edge_delay` has been renamed to
 #' `leader_direction_delay`, with the original name deprecated to clarify the
-#' distinction between the global directional correlation delay method decsribed
+#' distinction between the global directional correlation delay method described
 #' by Nagy et al. 2010 and implemented in `leader_direction_delay` and the
 #' momentary directional correlation delay method described in Quera et al. 2023
 #' and implemented in `edge_delay`.
