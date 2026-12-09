@@ -365,7 +365,7 @@ test_that('returned IDs make sense', {
   IDs <- copyDT[, unique(ID)]
   expect_true(all(eDT$ID1 %in% IDs))
   expect_true(all(na.omit(eDT$ID2) %in% IDs))
-  expect_true(eDT[ID1 == ID2, .N] == 0)
+  expect_identical(eDT[ID1 == ID2, .N], 0L)
 
   eDT <- edge_dist(
     copyDT,
@@ -379,7 +379,7 @@ test_that('returned IDs make sense', {
   IDs <- copyDT[, unique(ID)]
   expect_true(all(eDT$ID1 %in% IDs))
   expect_true(all(eDT$ID2 %in% IDs))
-  expect_true(eDT[ID1 == ID2, .N] == 0)
+  expect_identical(eDT[ID1 == ID2, .N], 0L)
 
   # geometry
   copyDT <- copy(DT)[, datetime := as.POSIXct(datetime)]
@@ -395,7 +395,7 @@ test_that('returned IDs make sense', {
   IDs <- copyDT[, unique(ID)]
   expect_true(all(eDT$ID1 %in% IDs))
   expect_true(all(na.omit(eDT$ID2) %in% IDs))
-  expect_true(eDT[ID1 == ID2, .N] == 0)
+  expect_identical(eDT[ID1 == ID2, .N], 0L)
 
   eDT <- edge_dist(
     copyDT,
@@ -408,7 +408,7 @@ test_that('returned IDs make sense', {
   IDs <- copyDT[, unique(ID)]
   expect_true(all(eDT$ID1 %in% IDs))
   expect_true(all(eDT$ID2 %in% IDs))
-  expect_true(eDT[ID1 == ID2, .N] == 0)
+  expect_identical(eDT[ID1 == ID2, .N], 0L)
 
   # longlat
   copyDT <- copy(DT)[, datetime := as.POSIXct(datetime)]

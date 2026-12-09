@@ -68,7 +68,7 @@ test_that('expected dims returned', {
     DT[, calc_centroid(x = X_longlat, y = Y_longlat, crs = crs_longlat)],
     2L
   )
-  expect_equal(
+  expect_identical(
     ncol(DT[, calc_centroid(x = X_longlat, y = Y_longlat, crs = crs_longlat)]),
     2L
   )

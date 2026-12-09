@@ -140,7 +140,7 @@ test_that('column names must exist in DT', {
 
 test_that('returns same number of lines as unique IDs/splitBy provided', {
   # without splitBy
-  expect_equal(
+  expect_identical(
     nrow(
       build_lines(
         DT = DT,
@@ -159,7 +159,7 @@ test_that('returns same number of lines as unique IDs/splitBy provided', {
   DT[, count := .N, by = splitBy]
   subDT <- DT[count >= 2]
 
-  expect_equal(
+  expect_identical(
     nrow(
       build_lines(
         DT = subDT,
@@ -305,7 +305,7 @@ test_that('splitBy argument doesnt use splitBy column', {
 
   utm <- 'EPSG:32736'
 
-  expect_equal(
+  expect_identical(
     nrow(build_lines(
       DT = copyDT,
       id = 'ID',

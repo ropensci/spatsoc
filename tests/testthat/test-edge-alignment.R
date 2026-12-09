@@ -81,7 +81,7 @@ test_that('returned IDs make sense', {
   IDs <- DT[, unique(ID)]
   expect_true(all(eDT$ID1 %in% IDs))
   expect_true(all(eDT$ID2 %in% IDs))
-  expect_true(eDT[ID1 == ID2, .N] == 0)
+  expect_identical(eDT[ID1 == ID2, .N], 0L)
 })
 
 test_that('returns a data.table', {
