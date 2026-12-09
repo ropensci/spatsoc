@@ -211,7 +211,7 @@ randomizations <- function(
     selCols <- c(splitBy, id, coords, datetime)
   }
 
-  repDT <- DT[, .SD, .SDcols = selCols][rep(1:.N, iterations + 1)]
+  repDT <- DT[, .SD, .SDcols = selCols][rep(seq.int(.N), iterations + 1)]
   repDT[, rowID := .GRP, by = c(selCols)]
 
   if (any(repDT[, .N, by = rowID]$N != iterations + 1)) {
