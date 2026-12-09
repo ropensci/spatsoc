@@ -178,13 +178,13 @@ centroid_group <- function(
     }
     use_mean <- crs_use_mean(crs)
     DT[,
-      (c(out_xcol, out_ycol)) := calc_centroid(,
-        x,
-        y,
+      (c(out_xcol, out_ycol)) := calc_centroid(
+        x = xcolname,
+        y = ycolname,
         crs = crs,
         use_mean = use_mean
       ),
-      env = list(x = xcol, y = ycol),
+      env = list(xcolname = xcol, ycolname = ycol),
       by = c(group)
     ]
   }

@@ -521,13 +521,13 @@ Simple spatial extents can be calculated for all individuals or by individual.
 DT[, .(minX = min(X),
        maxX = max(X),
        minY = min(Y),
-       maxY = max(Y),)]
+       maxY = max(Y))]
 
 # By individual
 DT[, .(minX = min(X),
        maxX = max(X),
        minY = min(Y),
-       maxY = max(Y),),
+       maxY = max(Y)),
    by = ID]
 ```
 

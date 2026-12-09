@@ -124,7 +124,7 @@ test_that('columns are correctly provided or error detected', {
   ]
   expect_error(
     edge_zones(copyDyad, zone_thresholds, zone_labels, blind_volume),
-    'radians',
+    'radians'
   )
 
   copyDyadDir <- copy(dyad_directions)[,

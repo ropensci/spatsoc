@@ -219,15 +219,15 @@ centroid_ <- function(
 
     m[
       !is.na(centroid_groupings),
-      (c(out_xcol, out_ycol)) := calc_centroid(,
-        x,
-        y,
+      (c(out_xcol, out_ycol)) := calc_centroid(
+        x = xcolname,
+        y = ycolname,
         crs = crs,
         use_mean = use_mean
       ),
       env = list(
-        x = xcol,
-        y = ycol,
+        xcolname = xcol,
+        ycolname = ycol,
         centroid_groupings = centroid_groupings,
         timegroup = timegroup
       ),

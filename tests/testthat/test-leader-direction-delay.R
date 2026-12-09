@@ -166,7 +166,7 @@ test_that('output length as expected', {
 
   expect_lte(
     nrow(leader_delay),
-    edges[, uniqueN(dyadID)] * length(-window:window),
+    edges[, uniqueN(dyadID)] * length(-window:window)
   )
 })
 
