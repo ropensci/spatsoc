@@ -132,10 +132,8 @@ DT_A <- data.table(
 
 # Related to: PR 92
 test_that('longlat NA radian returned', {
-  expect_equal(
-    class(
-      direction_step(DT_A, id = id, coords = coords, crs = 4326)[]$direction
-    ),
+  expect_s3_class(
+    direction_step(DT_A, id = id, coords = coords, crs = 4326)[]$direction,
     'units'
   )
   expect_gte(

@@ -145,7 +145,7 @@ test_that('timegroup is correctly provided but is not required', {
     fixed = FALSE
   )
 
-  expect_true(inherits(
+  expect_s3_class(
     group_lines(
       DT = copyDT,
       threshold = 10,
@@ -156,7 +156,7 @@ test_that('timegroup is correctly provided but is not required', {
       sortBy = 'datetime'
     ),
     'data.table'
-  ))
+  )
 })
 
 
@@ -483,18 +483,14 @@ test_that('sfLines provided returns data.table', {
     sortBy = 'datetime'
   )
 
-  expect_true(
-    inherits(
-      group_lines(sfLines = sfLines, threshold = 10, id = 'ID'),
-      'data.table'
-    )
+  expect_s3_class(
+    group_lines(sfLines = sfLines, threshold = 10, id = 'ID'),
+    'data.table'
   )
 
-  expect_true(
-    inherits(
-      group_lines(sfLines = sfLines, threshold = 0, id = 'ID'),
-      'data.table'
-    )
+  expect_s3_class(
+    group_lines(sfLines = sfLines, threshold = 0, id = 'ID'),
+    'data.table'
   )
 
   expect_equal(
