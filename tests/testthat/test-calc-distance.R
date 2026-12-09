@@ -204,13 +204,13 @@ test_that('NAs returned as expected', {
   X_NA <- copy(DT)[seq.int(100)][sample(.N, 10), X := NA]
   res <- X_NA[, calc_distance(x_a = X, y_a = Y, crs = crs, use_dist = TRUE)]
   expect_length(res, nrow(X_NA) * nrow(X_NA))
-  expect_true(any(is.na(X_NA$X)))
+  expect_true(anyNA(X_NA$X))
   # expect_true(any(is.na(res)))
 
   Y_NA <- copy(DT)[seq.int(100)][sample(.N, 10), Y := NA]
   res <- Y_NA[, calc_distance(x_a = X, y_a = Y, crs = crs, use_dist = TRUE)]
   expect_length(res, nrow(Y_NA) * nrow(Y_NA))
-  expect_true(any(is.na(Y_NA$Y)))
+  expect_true(anyNA(Y_NA$Y))
   # expect_true(any(is.na(res)))
 
   X_NA <- copy(DT)[seq.int(100)][sample(.N, 10), X_longlat := NA]
@@ -221,13 +221,13 @@ test_that('NAs returned as expected', {
     use_dist = FALSE
   )]
   expect_length(res, nrow(X_NA) * nrow(X_NA))
-  expect_true(any(is.na(X_NA$X_longlat)))
+  expect_true(anyNA(X_NA$X_longlat))
   # expect_true(any(is.na(res)))
 
   Y_NA <- copy(DT)[seq.int(100)][sample(.N, 10), Y := NA]
   res <- Y_NA[, calc_distance(x_a = X, y_a = Y, crs = crs, use_dist = FALSE)]
   expect_length(res, nrow(Y_NA) * nrow(Y_NA))
-  expect_true(any(is.na(Y_NA$Y)))
+  expect_true(anyNA(Y_NA$Y))
   # expect_true(any(is.na(res)))
 
   XY_NA <- copy(DT)[seq.int(100)][sample(.N, 10), (coords_longlat) := NA]
@@ -238,8 +238,8 @@ test_that('NAs returned as expected', {
     use_dist = FALSE
   )]
   expect_length(res, nrow(XY_NA) * nrow(XY_NA))
-  expect_true(any(is.na(c(XY_NA$X_longlat, XY_NA$Y_longlat))))
-  expect_true(any(is.na(res)))
+  expect_true(anyNA(c(XY_NA$X_longlat, XY_NA$Y_longlat)))
+  expect_true(anyNA(res))
 
   get_geometry(XY_NA, coords_longlat, crs_longlat)
   res <- XY_NA[, calc_distance(geometry, use_dist = FALSE)]
