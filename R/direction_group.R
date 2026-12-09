@@ -98,7 +98,7 @@ direction_group <- function(
 
   out_mean <- 'group_direction'
   if (out_mean %in% colnames(DT)) {
-    message(paste(out_mean, 'column will be overwritten by this function'))
+    message(out_mean, ' column will be overwritten by this function')
     data.table::set(DT, j = out_mean, value = NULL)
   }
 

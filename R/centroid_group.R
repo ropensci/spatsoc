@@ -168,12 +168,12 @@ centroid_group <- function(
     out_ycol <- paste0('centroid_', gsub(' ', '', ycol, fixed = TRUE))
 
     if (out_xcol %in% colnames(DT)) {
-      message(paste(out_xcol, 'column will be overwritten by this function'))
+      message(out_xcol, ' column will be overwritten by this function')
       data.table::set(DT, j = out_xcol, value = NULL)
     }
 
     if (out_ycol %in% colnames(DT)) {
-      message(paste(out_ycol, 'column will be overwritten by this function'))
+      message(out_ycol, ' column will be overwritten by this function')
       data.table::set(DT, j = out_ycol, value = NULL)
     }
     use_mean <- crs_use_mean(crs)
