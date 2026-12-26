@@ -157,6 +157,11 @@ group_times <- function(
       threshold <- '60 minutes'
     }
 
+    # ITime counts seconds since midnight. Round exact midpoints up.
+    nearest_interval <- function(seconds, width) {
+      (seconds + width %/% 2L) %/% width
+    }
+
     if (grepl('hour', threshold)) {
       nHours <- data.table::tstrsplit(threshold, ' ', type.convert = TRUE)[[1]]
       if (!is.integer(nHours)) {
@@ -184,14 +189,7 @@ group_times <- function(
         )
       }
 
-      dtm[
-        data.table::hour(itime) %% nHours < (nHours / 2),
-        hours := nHours * (data.table::hour(itime) %/% nHours)
-      ]
-      dtm[
-        data.table::hour(itime) %% nHours >= (nHours / 2),
-        hours := nHours * ((data.table::hour(itime) %/% nHours) + 1L)
-      ]
+      dtm[, hours := nHours * nearest_interval(as.integer(itime), nHours * 3600L)]
 
       dtm[, adjIDate := idate]
       dtm[hours == 24, c('adjIDate', 'hours') := .(idate + 1, 0)]
@@ -224,13 +222,8 @@ group_times <- function(
         stop('threshold not evenly divisible by 60')
       }
 
-      dtm[
-        data.table::minute(itime) %% nMins < (nMins / 2),
-        minutes := nMins * (data.table::minute(itime) %/% nMins)
-      ]
-      dtm[
-        data.table::minute(itime) %% nMins >= (nMins / 2),
-        minutes := nMins * ((data.table::minute(itime) %/% nMins) + 1L)
+      dtm[,
+        minutes := nMins * nearest_interval(as.integer(itime) %% 3600L, nMins * 60L)
       ]
 
       dtm[,
