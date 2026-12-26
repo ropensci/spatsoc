@@ -374,3 +374,20 @@ test_that('datetime argument doesnt use datetime column', {
     copyDT[, uniqueN(timegroup)]
   )
 })
+
+test_that('group_times uses seconds and minutes to find the nearest interval', {
+  DT <- data.table(
+    idate = as.IDate('2024-01-01'),
+    itime = as.ITime(c('01:02:29', '01:02:30', '01:02:59', '01:05:00'))
+  )
+  group_times(DT, c('idate', 'itime'), threshold = '5 minutes')
+  expect_equal(DT$minutes, c(0L, 5L, 5L, 5L))
+  expect_equal(DT$timegroup == DT$timegroup[2], c(FALSE, TRUE, TRUE, TRUE))
+
+  DT <- data.table(datetime = as.POSIXct(c(
+    '2024-01-01 22:29:59', '2024-01-01 22:30:00', '2024-01-02 00:00:00'
+  ), tz = 'UTC'))
+  group_times(DT, 'datetime', threshold = '3 hours')
+  expect_equal(DT$hours, c(21L, 0L, 0L))
+  expect_equal(DT$timegroup == DT$timegroup[2], c(FALSE, TRUE, TRUE))
+})
