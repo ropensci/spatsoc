@@ -615,3 +615,30 @@ test_that('returns a data.table', {
     'data.table'
   )
 })
+
+test_that('an isolated group keeps the type of the neighbour IDs', {
+  fixes <- data.table(
+    ID = rep(1:2, 2),
+    timegroup = c(1L, 1L, 2L, 2L),
+    X = c(0, 1, 0, 10),
+    Y = 0
+  )
+  out <- edge_nn(
+    fixes, id = 'ID', coords = coords, timegroup = 'timegroup', threshold = 2
+  )
+  expect_identical(out$NN, c(2L, 1L, NA_integer_, NA_integer_))
+})
+
+test_that('a singleton first group keeps the distance units', {
+  fixes <- data.table(
+    ID = c('a', 'a', 'b'),
+    timegroup = c(1L, 2L, 2L),
+    X = c(0, 0, 0.001),
+    Y = 0
+  )
+  get_geometry(fixes, coords = coords, crs = 4326)
+  out <- edge_nn(fixes, id = 'ID', timegroup = 'timegroup', returnDist = TRUE)
+  expect_identical(out$NN, c(NA_character_, 'b', 'a'))
+  expect_s3_class(out$distance, 'units')
+  expect_true(is.na(out$distance[1]))
+})
