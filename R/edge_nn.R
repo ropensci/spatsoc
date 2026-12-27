@@ -201,9 +201,9 @@ edge_nn <- function(
 
         out_id <- id
         if (all(is.na(wm))) {
-          out_nn <- NA_character_
+          out_nn <- id[NA_integer_]
           if (returnDist) {
-            out_dist <- NA_real_
+            out_dist <- distMatrix[NA_integer_]
           }
         } else {
           out_nn <- id[wm]
@@ -267,9 +267,9 @@ edge_nn <- function(
 
         out_id <- id
         if (all(is.na(wm))) {
-          out_nn <- NA_character_
+          out_nn <- id[NA_integer_]
           if (returnDist) {
-            out_dist <- NA_real_
+            out_dist <- distMatrix[NA_integer_]
           }
         } else {
           out_nn <- id[wm]
